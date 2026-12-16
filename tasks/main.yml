@@ -1,9 +1,3 @@
-- name: "check that variables root_email_address is defined"
-  assert:
-    that:
-      - root_email_address is defined
-    msg: "Define variable root_email_address !"
-
 - name: "set up working environment in shells"
   import_role:
     name: cesnet.work_env
@@ -18,11 +12,7 @@
 
 - name: "set up unattended upgrades"
   import_role:
-    name: "cesnet.unattended_upgrades"
-
-- name: "set up Yubikeys"
-  import_role:
-    name: cesnet.yubikeys
+    name: cesnet.unattended_upgrades
 
 - name: "set up firewall"
   import_role:
